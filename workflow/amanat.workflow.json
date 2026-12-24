@@ -88,12 +88,12 @@
           ],
           "descriptions": [
             "the family's application to the bank for the deposit of a customer who has died",
-            "a certificate of death from a Registrar of Births and Deaths, in any language",
+            "a paper titled Death Certificate, मृत्यु प्रमाण पत्र or मृत्यू प्रमाणपत्र, from a Registrar of Births and Deaths; it may also name the parents and the spouse",
             "Aadhaar, PAN card, voter ID, driving licence, passport or another card with a name and photo",
             "a bank's own sheet or statement: account holder, account number, nomination and a table of transactions",
             "a bond of indemnity on stamp paper",
             "a letter where legal heirs give up their claim",
-            "a certificate or a declaration that names the legal heirs",
+            "a paper titled Legal Heir Certificate or वारिस प्रमाण पत्र, or a declaration about who the legal heirs are; never a paper titled death certificate",
             "anything else, such as a hospital paper or a bill"
           ],
           "when": {
@@ -105,30 +105,6 @@
                 "field": "kind",
                 "op": "missing",
                 "value": ""
-              },
-              {
-                "block": "t0",
-                "field": "kind",
-                "op": "equals",
-                "value": "Death certificate"
-              },
-              {
-                "block": "t0",
-                "field": "kind",
-                "op": "equals",
-                "value": "मृत्यु प्रमाण पत्र"
-              },
-              {
-                "block": "t0",
-                "field": "kind",
-                "op": "equals",
-                "value": "Legal heir certificate or declaration"
-              },
-              {
-                "block": "t0",
-                "field": "kind",
-                "op": "equals",
-                "value": "वारिस प्रमाण पत्र"
               },
               {
                 "block": "t0",
@@ -166,7 +142,7 @@
             {
               "key": "c_deceased_first",
               "kind": "str",
-              "hint": "the deceased customer: the first name alone, one word only, without Shri, Smt., Late or Dr."
+              "hint": "the deceased customer: only the first word of that name, nothing after the first space, and not Shri, Smt., Late or Dr."
             },
             {
               "key": "c_claimant",
@@ -176,7 +152,7 @@
             {
               "key": "c_claimant_first",
               "kind": "str",
-              "hint": "the person making the claim: the first name alone, one word only, without Shri, Smt., Late or Dr."
+              "hint": "the person making the claim: only the first word of that name, nothing after the first space, and not Shri, Smt., Late or Dr."
             },
             {
               "key": "c_dod",
@@ -277,34 +253,59 @@
           },
           "fields": [
             {
+              "key": "d_print",
+              "kind": "str",
+              "hint": "how the printed text looks, one word: clear, faint or unreadable"
+            },
+            {
+              "key": "d_name_printed",
+              "kind": "str",
+              "hint": "name of the deceased, copied letter by letter in the script it is printed in"
+            },
+            {
+              "key": "d_dod_printed",
+              "kind": "str",
+              "hint": "date of death, copied digit by digit in the digits it is printed in"
+            },
+            {
+              "key": "d_age_printed",
+              "kind": "str",
+              "hint": "age at death, copied in the digits it is printed in"
+            },
+            {
+              "key": "d_reg",
+              "kind": "str",
+              "hint": "registration number, copied digit by digit in the digits it is printed in"
+            },
+            {
+              "key": "d_registered_printed",
+              "kind": "str",
+              "hint": "date of registration, copied digit by digit in the digits it is printed in"
+            },
+            {
               "key": "d_name",
               "kind": "str",
-              "hint": "full name of the deceased, in English; leave empty if it cannot be read clearly"
+              "hint": "the same name of the deceased in English letters"
             },
             {
               "key": "d_first",
               "kind": "str",
-              "hint": "the deceased: the first name alone, one word only, without Shri, Smt., Late or Dr."
-            },
-            {
-              "key": "d_age",
-              "kind": "num",
-              "hint": "age at death in years"
+              "hint": "the deceased in English letters: only the first word of that name, nothing after the first space, and not Shri, Smt., Late or Dr."
             },
             {
               "key": "d_dod",
               "kind": "date",
-              "hint": "date of death; leave empty if it cannot be read clearly"
+              "hint": "the same date of death"
             },
             {
-              "key": "d_reg",
-              "kind": "code",
-              "hint": "registration number given by the Registrar of Births and Deaths; leave empty if it cannot be read clearly"
+              "key": "d_age",
+              "kind": "num",
+              "hint": "the same age in years"
             },
             {
               "key": "d_registered",
               "kind": "date",
-              "hint": "date of registration; leave empty if it cannot be read clearly"
+              "hint": "the same date of registration"
             },
             {
               "key": "d_issuer",
@@ -313,10 +314,28 @@
             }
           ],
           "when": {
-            "block": "t1",
-            "field": "label",
-            "op": "equals",
-            "value": "Death certificate"
+            "block": "",
+            "mode": "any",
+            "items": [
+              {
+                "block": "t0",
+                "field": "kind",
+                "op": "equals",
+                "value": "Death certificate"
+              },
+              {
+                "block": "t0",
+                "field": "kind",
+                "op": "equals",
+                "value": "मृत्यु प्रमाण पत्र"
+              },
+              {
+                "block": "t1",
+                "field": "label",
+                "op": "equals",
+                "value": "Death certificate"
+              }
+            ]
           }
         },
         {
@@ -346,7 +365,7 @@
             {
               "key": "i_first",
               "kind": "str",
-              "hint": "the holder: the first name alone, one word only, without Shri, Smt., Late or Dr."
+              "hint": "the holder: only the first word of that name, nothing after the first space, and not Shri, Smt., Late or Dr."
             },
             {
               "key": "i_dob",
@@ -443,9 +462,14 @@
               "hint": "court order or lien on the account"
             },
             {
+              "key": "a_payable_printed",
+              "kind": "str",
+              "hint": "the balance payable printed under the transactions, copied exactly with its commas and paise"
+            },
+            {
               "key": "a_balance",
               "kind": "money",
-              "hint": "balance payable including accrued interest"
+              "hint": "the same balance payable"
             }
           ],
           "when": {
@@ -581,10 +605,28 @@
             }
           ],
           "when": {
-            "block": "t1",
-            "field": "label",
-            "op": "equals",
-            "value": "Legal heir certificate or declaration"
+            "block": "",
+            "mode": "any",
+            "items": [
+              {
+                "block": "t0",
+                "field": "kind",
+                "op": "equals",
+                "value": "Legal heir certificate or declaration"
+              },
+              {
+                "block": "t0",
+                "field": "kind",
+                "op": "equals",
+                "value": "वारिस प्रमाण पत्र"
+              },
+              {
+                "block": "t1",
+                "field": "label",
+                "op": "equals",
+                "value": "Legal heir certificate or declaration"
+              }
+            ]
           }
         }
       ]
@@ -670,6 +712,30 @@
           "severity": "flag"
         },
         {
+          "id": "certificate_print",
+          "label": "Print of the death certificate",
+          "calc": "if(count(fe.items[*].d_print) > 0 && has(first(fe.items[*].d_print), \"faint\", \"unread\", \"illeg\", \"blur\"), \"faint\", \"clear\")",
+          "key": "certificate_print",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "died_on",
+          "label": "Date of death used",
+          "calc": "if(c1.certificate_print == \"clear\" && count(fe.items[*].d_dod) > 0, first(fe.items[*].d_dod), first(fe.items[*].c_dod))",
+          "key": "died_on",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "transactions_total",
+          "label": "Balance worked out from the transactions (Rs.)",
+          "calc": "if(count(e8.txns[*].balance) > 1, first(e8.txns[*].balance) + sum(e8.txns[*].deposit) - sum(e8.txns[*].withdrawal), first(fe.items[*].a_balance))",
+          "key": "transactions_total",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
           "id": "claim_form",
           "label": "Claim form",
           "calc": "if(count(fe.items[*].c_claimant) == 0, \"missing\", \"ok\")",
@@ -690,7 +756,7 @@
         {
           "id": "death_certificate",
           "label": "Death certificate",
-          "calc": "if((howmany(fe.items[*].second_look == \"Death certificate\")) == 0, \"missing\", \"ok\")",
+          "calc": "if((howmany(sp.items[*].type == \"Death certificate\") + howmany(sp.items[*].type == \"मृत्यु प्रमाण पत्र\") + howmany(fe.items[*].second_look == \"Death certificate\")) == 0, \"missing\", \"ok\")",
           "key": "death_certificate",
           "op": "equals",
           "value": "ok",
@@ -699,7 +765,7 @@
         {
           "id": "certificate_readable",
           "label": "Death certificate can be read",
-          "calc": "if((howmany(fe.items[*].second_look == \"Death certificate\")) > 0 && count(first(fe.items[*].d_name), first(fe.items[*].d_dod), first(fe.items[*].d_reg)) < 3, \"too faint, a clear copy is needed\", \"ok\")",
+          "calc": "if((howmany(sp.items[*].type == \"Death certificate\") + howmany(sp.items[*].type == \"मृत्यु प्रमाण पत्र\") + howmany(fe.items[*].second_look == \"Death certificate\")) > 0 && (count(first(fe.items[*].d_name), first(fe.items[*].d_dod), first(fe.items[*].d_reg)) < 3 || (c1.certificate_print == \"faint\" && (has(first(fe.items[*].d_print), \"unread\", \"illeg\") || first(fe.items[*].c_dod) != first(fe.items[*].d_dod) || (count(first(fe.items[*].d_first)) > 0 && count(first(fe.items[*].d_name)) > 0 && count(first(fe.items[*].a_holder)) > 0 && not(has(first(fe.items[*].a_holder), first(fe.items[*].d_first)) && has(first(fe.items[*].a_holder), lastword(first(fe.items[*].d_name)))))))), \"too faint, a clear copy is needed\", \"ok\")",
           "key": "certificate_readable",
           "op": "equals",
           "value": "ok",
@@ -744,7 +810,7 @@
         {
           "id": "account_number",
           "label": "Account number on the form is the bank's",
-          "calc": "if(count(fe.items[*].c_account) > 0 && count(fe.items[*].a_number) > 0 && digits(first(fe.items[*].c_account_alone, fe.items[*].c_account)) != digits(first(fe.items[*].a_number)), \"different\", \"ok\")",
+          "calc": "if(count(fe.items[*].c_account) > 0 && count(fe.items[*].a_number) > 0 && digits(first(fe.items[*].c_account_alone, fe.items[*].c_account)) != digits(first(fe.items[*].a_number)) && digits(first(fe.items[*].c_account, fe.items[*].c_account_alone)) != digits(first(fe.items[*].a_number)), \"different\", \"ok\")",
           "key": "account_number",
           "op": "equals",
           "value": "ok",
@@ -753,7 +819,7 @@
         {
           "id": "date_of_death",
           "label": "Date of death is the same on the form and the certificate",
-          "calc": "if(count(fe.items[*].c_dod) > 0 && count(fe.items[*].d_dod) > 0 && first(fe.items[*].c_dod) != first(fe.items[*].d_dod), \"different\", \"ok\")",
+          "calc": "if(c1.certificate_print == \"clear\" && count(fe.items[*].c_dod) > 0 && count(fe.items[*].d_dod) > 0 && first(fe.items[*].c_dod) != first(fe.items[*].d_dod), \"different\", \"ok\")",
           "key": "date_of_death",
           "op": "equals",
           "value": "ok",
@@ -798,7 +864,7 @@
         {
           "id": "name_on_certificate",
           "label": "Name on the death certificate is the account holder's",
-          "calc": "if(count(first(fe.items[*].d_first)) > 0 && count(first(fe.items[*].d_name)) > 0 && count(first(fe.items[*].a_holder)) > 0 && not(has(first(fe.items[*].a_holder), first(fe.items[*].d_first)) && has(first(fe.items[*].a_holder), lastword(first(fe.items[*].d_name)))), \"another name\", \"ok\")",
+          "calc": "if(c1.certificate_print == \"clear\" && if(has(first(fe.items[*].d_name_printed), \"a\", \"e\", \"i\", \"o\", \"u\"), count(first(fe.items[*].d_first)) > 0 && count(first(fe.items[*].d_name)) > 0 && count(first(fe.items[*].a_holder)) > 0 && not(has(first(fe.items[*].a_holder), first(fe.items[*].d_first)) && has(first(fe.items[*].a_holder), lastword(first(fe.items[*].d_name)))), count(first(fe.items[*].d_name)) > 0 && count(first(fe.items[*].a_holder)) > 0 && not(has(mid(first(fe.items[*].a_holder), 1, 2), mid(first(fe.items[*].d_name), 1, 2)) && has(first(fe.items[*].a_holder), mid(lastword(first(fe.items[*].d_name)), 1, 3)))), \"another name\", \"ok\")",
           "key": "name_on_certificate",
           "op": "equals",
           "value": "ok",
@@ -816,7 +882,7 @@
         {
           "id": "age_at_death",
           "label": "Age on the certificate fits the account holder",
-          "calc": "if(count(fe.items[*].d_age) > 0 && count(fe.items[*].d_dod) > 0 && count(fe.items[*].a_dob) > 0 && abs(floor(days(first(fe.items[*].a_dob), first(fe.items[*].d_dod)) / 365.25) - first(fe.items[*].d_age)) > 2, \"too far apart\", \"ok\")",
+          "calc": "if(c1.certificate_print == \"clear\" && count(fe.items[*].d_age) > 0 && count(fe.items[*].d_dod) > 0 && count(fe.items[*].a_dob) > 0 && abs(floor(days(first(fe.items[*].a_dob), first(fe.items[*].d_dod)) / 365.25) - first(fe.items[*].d_age)) > 2, \"too far apart\", \"ok\")",
           "key": "age_at_death",
           "op": "equals",
           "value": "ok",
@@ -825,7 +891,7 @@
         {
           "id": "registration_date",
           "label": "Death was registered after it happened",
-          "calc": "if(count(fe.items[*].d_registered) > 0 && count(fe.items[*].d_dod) > 0 && first(fe.items[*].d_registered) < first(fe.items[*].d_dod), \"registered before the death\", \"ok\")",
+          "calc": "if(c1.certificate_print == \"clear\" && count(fe.items[*].d_registered) > 0 && count(fe.items[*].d_dod) > 0 && first(fe.items[*].d_registered) < first(fe.items[*].d_dod), \"registered before the death\", \"ok\")",
           "key": "registration_date",
           "op": "equals",
           "value": "ok",
@@ -843,7 +909,7 @@
         {
           "id": "withdrawals_after_death",
           "label": "Nobody took money out after the death (interest and bank charges are fine)",
-          "calc": "if(count(fe.items[*].d_dod) > 0 && howmany(e8.txns[*].date > first(fe.items[*].d_dod) && e8.txns[*].withdrawal > 0 && not(has(e8.txns[*].particulars, \"charge\", \"chrg\", \"interest\", \"gst\", \"tds\"))) > 0, \"money was taken out\", \"ok\")",
+          "calc": "if(howmany(e8.txns[*].date > c1.died_on && e8.txns[*].withdrawal > 0 && not(has(e8.txns[*].particulars, \"charge\", \"chrg\", \"interest\", \"gst\", \"tds\"))) > 0, \"money was taken out\", \"ok\")",
           "key": "withdrawals_after_death",
           "op": "equals",
           "value": "ok",
@@ -852,7 +918,7 @@
         {
           "id": "sheet_adds_up",
           "label": "Account sheet adds up",
-          "calc": "if(count(fe.items[*].a_balance) > 0 && count(e8.txns[*].balance) > 1 && abs(first(e8.txns[*].balance) + sum(e8.txns[*].deposit) - sum(e8.txns[*].withdrawal) - first(fe.items[*].a_balance)) > 1, \"the figures do not add up\", \"ok\")",
+          "calc": "if(count(fe.items[*].a_balance) > 0 && count(e8.txns[*].balance) > 1 && abs(c1.transactions_total - first(fe.items[*].a_balance)) > 1 && abs(c1.transactions_total * 100 - digits(first(fe.items[*].a_payable_printed, 0))) > 100 && abs(c1.transactions_total - digits(first(fe.items[*].a_payable_printed, 0))) > 1, \"the figures do not add up\", \"ok\")",
           "key": "sheet_adds_up",
           "op": "equals",
           "value": "ok",
@@ -897,7 +963,7 @@
         {
           "id": "within_limit",
           "label": "Amount is within RBI's limit (only without a nominee)",
-          "calc": "if(c1.path == \"no nominee\" && count(fe.items[*].a_balance) > 0 && first(fe.items[*].a_balance) > c1.limit, \"over the limit\", \"ok\")",
+          "calc": "if(c1.path == \"no nominee\" && c1.transactions_total > c1.limit, \"over the limit\", \"ok\")",
           "key": "within_limit",
           "op": "equals",
           "value": "ok",
