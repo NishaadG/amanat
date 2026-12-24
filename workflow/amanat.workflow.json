@@ -1,0 +1,827 @@
+{
+  "id": "amanat",
+  "name": "Amanat: settle a deceased customer's bank deposit",
+  "version": 2,
+  "blocks": [
+    {
+      "id": "d1",
+      "type": "document",
+      "title": "Claim file",
+      "expected": "A bank deposit claim file of a deceased customer, scanned as one PDF",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "after": []
+    },
+    {
+      "id": "sp",
+      "type": "split",
+      "title": "Sort the papers",
+      "doc": "d1",
+      "after": [
+        "d1"
+      ],
+      "method": "types",
+      "types": [
+        "Deceased claim form",
+        "Death certificate",
+        "Identity document of the claimant",
+        "Bank account sheet",
+        "Bond of indemnity",
+        "Letter of disclaimer",
+        "Legal heir certificate or declaration",
+        "Any other paper"
+      ],
+      "perDocument": 1
+    },
+    {
+      "id": "fe",
+      "type": "foreach",
+      "title": "Read each paper on its own",
+      "source": "sp",
+      "after": [
+        "sp"
+      ],
+      "cap": 8,
+      "body": [
+        {
+          "id": "t0",
+          "type": "check",
+          "title": "Which paper is this",
+          "after": [],
+          "rules": [
+            {
+              "id": "kind",
+              "label": "Kind of paper",
+              "calc": "@item.type",
+              "key": "kind",
+              "op": "present",
+              "severity": "flag"
+            }
+          ],
+          "when": null
+        },
+        {
+          "id": "e1",
+          "type": "extract",
+          "title": "Read the claim form",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "c_form",
+              "kind": "str",
+              "hint": "which form this is: \"Annex I-A\" (nomination or survivorship) or \"Annex I-B\" (no nomination)"
+            },
+            {
+              "key": "c_deceased",
+              "kind": "str",
+              "hint": "full name of the deceased customer, exactly as written"
+            },
+            {
+              "key": "c_deceased_first",
+              "kind": "str",
+              "hint": "the deceased customer: the first name alone, one word only, without Shri, Smt., Late or Dr."
+            },
+            {
+              "key": "c_claimant",
+              "kind": "str",
+              "hint": "full name of the person making the claim, exactly as written"
+            },
+            {
+              "key": "c_claimant_first",
+              "kind": "str",
+              "hint": "the person making the claim: the first name alone, one word only, without Shri, Smt., Late or Dr."
+            },
+            {
+              "key": "c_dod",
+              "kind": "date",
+              "hint": "date of death written on this form"
+            },
+            {
+              "key": "c_account",
+              "kind": "code",
+              "hint": "account number in the table of deposits claimed, digit by digit; not the account for the payment"
+            },
+            {
+              "key": "c_date",
+              "kind": "date",
+              "hint": "date of the form, top right"
+            },
+            {
+              "key": "c_signed",
+              "kind": "bool",
+              "hint": "true only if there is a handwritten signature or thumb impression in the signature box at the end; false if that box is empty"
+            },
+            {
+              "key": "c_will",
+              "kind": "bool",
+              "hint": "true only if the box about the last Will left behind is ticked; false if \"there is no Will\" is ticked"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Deceased claim form"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "extract",
+          "title": "Read the death certificate",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "d_name",
+              "kind": "str",
+              "hint": "full name of the deceased, in English; leave empty if it cannot be read clearly"
+            },
+            {
+              "key": "d_first",
+              "kind": "str",
+              "hint": "the deceased: the first name alone, one word only, without Shri, Smt., Late or Dr."
+            },
+            {
+              "key": "d_age",
+              "kind": "num",
+              "hint": "age at death in years"
+            },
+            {
+              "key": "d_dod",
+              "kind": "date",
+              "hint": "date of death; leave empty if it cannot be read clearly"
+            },
+            {
+              "key": "d_reg",
+              "kind": "code",
+              "hint": "registration number given by the Registrar of Births and Deaths; leave empty if it cannot be read clearly"
+            },
+            {
+              "key": "d_registered",
+              "kind": "date",
+              "hint": "date of registration; leave empty if it cannot be read clearly"
+            },
+            {
+              "key": "d_issuer",
+              "kind": "str",
+              "hint": "who issued this paper, one of: Registrar of Births and Deaths, hospital, cremation or burial ground, other"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Death certificate"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "extract",
+          "title": "Read the identity document",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "i_kind",
+              "kind": "str",
+              "hint": "one of: passport, driving licence, Aadhaar, voter ID, NREGA job card, National Population Register letter, PAN card, other"
+            },
+            {
+              "key": "i_name",
+              "kind": "str",
+              "hint": "full name of the holder, in English"
+            },
+            {
+              "key": "i_first",
+              "kind": "str",
+              "hint": "the holder: the first name alone, one word only, without Shri, Smt., Late or Dr."
+            },
+            {
+              "key": "i_dob",
+              "kind": "date",
+              "hint": "date of birth"
+            },
+            {
+              "key": "i_valid_till",
+              "kind": "date",
+              "hint": "last date of validity, only if printed"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Identity document of the claimant"
+          }
+        },
+        {
+          "id": "e4",
+          "type": "extract",
+          "title": "Read the bank's account sheet",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "a_bank",
+              "kind": "str",
+              "hint": "kind of bank printed at the top right: scheduled commercial bank or co-operative bank"
+            },
+            {
+              "key": "a_holder",
+              "kind": "str",
+              "hint": "account holder"
+            },
+            {
+              "key": "a_joint",
+              "kind": "str",
+              "hint": "joint holder, only if printed"
+            },
+            {
+              "key": "a_dob",
+              "kind": "date",
+              "hint": "date of birth of the account holder"
+            },
+            {
+              "key": "a_number",
+              "kind": "code",
+              "hint": "account number"
+            },
+            {
+              "key": "a_mode",
+              "kind": "str",
+              "hint": "mode of operation"
+            },
+            {
+              "key": "a_nomination",
+              "kind": "str",
+              "hint": "nomination registered: YES or NO"
+            },
+            {
+              "key": "a_nominee",
+              "kind": "str",
+              "hint": "nominee name, only if there is one"
+            },
+            {
+              "key": "a_nominee_dob",
+              "kind": "date",
+              "hint": "date of birth of the nominee, only if there is one"
+            },
+            {
+              "key": "a_lien",
+              "kind": "str",
+              "hint": "court order or lien on the account"
+            },
+            {
+              "key": "a_balance",
+              "kind": "money",
+              "hint": "balance payable including accrued interest"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Bank account sheet"
+          }
+        },
+        {
+          "id": "e5",
+          "type": "extract",
+          "title": "Read the bond of indemnity",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "b_claimant",
+              "kind": "str",
+              "hint": "the claimant who gives the bond"
+            },
+            {
+              "key": "b_signed",
+              "kind": "bool",
+              "hint": "true only if there is a handwritten signature; false if the place is empty"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Bond of indemnity"
+          }
+        },
+        {
+          "id": "e6",
+          "type": "extract",
+          "title": "Read the letter of disclaimer",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "l_names",
+              "kind": "str",
+              "hint": "names of the legal heirs in the table, separated by commas"
+            },
+            {
+              "key": "l_signed",
+              "kind": "num",
+              "hint": "how many rows of the table have a handwritten signature"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Letter of disclaimer"
+          }
+        },
+        {
+          "id": "e7",
+          "type": "extract",
+          "title": "Read who the legal heirs are",
+          "doc": "@item",
+          "after": [
+            "t0"
+          ],
+          "pages": {
+            "mode": "all",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "h_names",
+              "kind": "str",
+              "hint": "names of all legal heirs in the table, separated by commas"
+            },
+            {
+              "key": "h_count",
+              "kind": "num",
+              "hint": "how many legal heirs are in the table"
+            }
+          ],
+          "when": {
+            "block": "t0",
+            "field": "kind",
+            "op": "equals",
+            "value": "Legal heir certificate or declaration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "type": "extract",
+      "title": "Read the transactions",
+      "doc": "d1",
+      "after": [
+        "fe"
+      ],
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [],
+      "when": null,
+      "tables": [
+        {
+          "key": "txns",
+          "hint": "the table of transactions on the bank account sheet: every row in order, with the opening balance row first",
+          "columns": [
+            {
+              "key": "date",
+              "kind": "date",
+              "hint": ""
+            },
+            {
+              "key": "particulars",
+              "kind": "str",
+              "hint": ""
+            },
+            {
+              "key": "withdrawal",
+              "kind": "money",
+              "hint": "empty if there is none"
+            },
+            {
+              "key": "deposit",
+              "kind": "money",
+              "hint": "empty if there is none"
+            },
+            {
+              "key": "balance",
+              "kind": "money",
+              "hint": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "check",
+      "title": "Compare the papers",
+      "after": [
+        "e8"
+      ],
+      "rules": [
+        {
+          "id": "path",
+          "label": "Which procedure applies",
+          "calc": "if(if(count(fe.items[type=Bank account sheet].a_number) == 0, has(fe.items[type=Deceased claim form].c_form, \"i-b\"), not(has(fe.items[type=Bank account sheet].a_nomination, \"yes\") || has(fe.items[type=Bank account sheet].a_mode, \"survivor\"))), \"no nominee\", \"nominee or survivor\")",
+          "key": "path",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "entitled",
+          "label": "Who the bank may pay",
+          "calc": "if(has(fe.items[type=Bank account sheet].a_mode, \"survivor\") && count(fe.items[type=Bank account sheet].a_joint) > 0, fe.items[type=Bank account sheet].a_joint, if(has(fe.items[type=Bank account sheet].a_nomination, \"yes\") && count(fe.items[type=Bank account sheet].a_nominee) > 0, fe.items[type=Bank account sheet].a_nominee, \"the legal heirs\"))",
+          "key": "entitled",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "limit",
+          "label": "RBI limit without a nominee (Rs.)",
+          "calc": "if(has(fe.items[type=Bank account sheet].a_bank, \"co-op\", \"coop\", \"co op\", \"sahakari\"), 500000, 1500000)",
+          "key": "limit",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "claim_form",
+          "label": "Claim form",
+          "calc": "if(count(fe.items[type=Deceased claim form].c_claimant) == 0, \"missing\", \"ok\")",
+          "key": "claim_form",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "signature",
+          "label": "Claimant's signature on the claim form",
+          "calc": "if(count(fe.items[type=Deceased claim form].c_claimant) > 0 && howmany(fe.items[type=Deceased claim form].c_signed) == 0, \"missing\", \"ok\")",
+          "key": "signature",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "death_certificate",
+          "label": "Death certificate",
+          "calc": "if(howmany(sp.items[*].type == \"Death certificate\") == 0, \"missing\", \"ok\")",
+          "key": "death_certificate",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "certificate_readable",
+          "label": "Death certificate can be read",
+          "calc": "if(howmany(sp.items[*].type == \"Death certificate\") > 0 && count(fe.items[type=Death certificate].d_name, fe.items[type=Death certificate].d_dod, fe.items[type=Death certificate].d_reg) < 3, \"too faint, a clear copy is needed\", \"ok\")",
+          "key": "certificate_readable",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "certificate_issuer",
+          "label": "Death certificate is from the Registrar (not a hospital or a cremation ground)",
+          "calc": "if(count(fe.items[type=Death certificate].d_issuer) > 0 && has(fe.items[type=Death certificate].d_issuer, \"hospital\", \"nursing\", \"clinic\", \"cremat\", \"burial\", \"ground\"), \"not the registered certificate\", \"ok\")",
+          "key": "certificate_issuer",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "identity_document",
+          "label": "Claimant's identity document",
+          "calc": "if(howmany(sp.items[*].type == \"Identity document of the claimant\") == 0, \"missing\", \"ok\")",
+          "key": "identity_document",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "identity_on_rbi_list",
+          "label": "Identity document is on RBI's list (a PAN card is not)",
+          "calc": "if(count(fe.items[*].i_kind) > 0 && howmany(has(fe.items[*].i_kind, \"passport\", \"driv\", \"aadhaar\", \"aadhar\", \"voter\", \"elector\", \"epic\", \"nrega\", \"job card\", \"population\")) == 0, \"not on the list\", \"ok\")",
+          "key": "identity_on_rbi_list",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "identity_in_date",
+          "label": "Identity document is still valid",
+          "calc": "if(count(fe.items[type=Identity document of the claimant].i_valid_till) > 0 && count(fe.items[type=Deceased claim form].c_date) > 0 && fe.items[type=Identity document of the claimant].i_valid_till < fe.items[type=Deceased claim form].c_date, \"expired\", \"ok\")",
+          "key": "identity_in_date",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "account_number",
+          "label": "Account number on the form is the bank's",
+          "calc": "if(count(fe.items[type=Deceased claim form].c_account) > 0 && count(fe.items[type=Bank account sheet].a_number) > 0 && digits(fe.items[type=Deceased claim form].c_account) != digits(fe.items[type=Bank account sheet].a_number), \"different\", \"ok\")",
+          "key": "account_number",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "date_of_death",
+          "label": "Date of death is the same on the form and the certificate",
+          "calc": "if(count(fe.items[type=Deceased claim form].c_dod) > 0 && count(fe.items[type=Death certificate].d_dod) > 0 && fe.items[type=Deceased claim form].c_dod != fe.items[type=Death certificate].d_dod, \"different\", \"ok\")",
+          "key": "date_of_death",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "indemnity_bond",
+          "label": "Bond of indemnity, signed (only without a nominee)",
+          "calc": "if(c1.path == \"no nominee\" && howmany(fe.items[type=Bond of indemnity].b_signed) == 0, \"missing\", \"ok\")",
+          "key": "indemnity_bond",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "legal_heir_paper",
+          "label": "Legal heir certificate or declaration (only without a nominee)",
+          "calc": "if(c1.path == \"no nominee\" && count(fe.items[type=Legal heir certificate or declaration].h_count) == 0, \"missing\", \"ok\")",
+          "key": "legal_heir_paper",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "all_heirs_signed",
+          "label": "Every other legal heir signed the disclaimer (only without a nominee)",
+          "calc": "if(c1.path == \"no nominee\" && count(fe.items[type=Legal heir certificate or declaration].h_count) > 0 && fe.items[type=Legal heir certificate or declaration].h_count > 1 + sum(fe.items[type=Letter of disclaimer].l_signed), \"someone has not signed\", \"ok\")",
+          "key": "all_heirs_signed",
+          "op": "equals",
+          "value": "ok",
+          "severity": "fail"
+        },
+        {
+          "id": "account_sheet",
+          "label": "Bank's own account sheet",
+          "calc": "if(count(fe.items[type=Bank account sheet].a_number) == 0, \"missing\", \"ok\")",
+          "key": "account_sheet",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "name_on_certificate",
+          "label": "Name on the death certificate is the account holder's",
+          "calc": "if(count(fe.items[type=Death certificate].d_first) > 0 && count(fe.items[type=Death certificate].d_name) > 0 && count(fe.items[type=Bank account sheet].a_holder) > 0 && not(has(fe.items[type=Bank account sheet].a_holder, fe.items[type=Death certificate].d_first) && has(fe.items[type=Bank account sheet].a_holder, lastword(fe.items[type=Death certificate].d_name))), \"another name\", \"ok\")",
+          "key": "name_on_certificate",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "name_on_form",
+          "label": "Name on the claim form is the account holder's",
+          "calc": "if(count(fe.items[type=Deceased claim form].c_deceased_first) > 0 && count(fe.items[type=Deceased claim form].c_deceased) > 0 && count(fe.items[type=Bank account sheet].a_holder) > 0 && not(has(fe.items[type=Bank account sheet].a_holder, fe.items[type=Deceased claim form].c_deceased_first) && has(fe.items[type=Bank account sheet].a_holder, lastword(fe.items[type=Deceased claim form].c_deceased))), \"another name\", \"ok\")",
+          "key": "name_on_form",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "age_at_death",
+          "label": "Age on the certificate fits the account holder",
+          "calc": "if(count(fe.items[type=Death certificate].d_age) > 0 && count(fe.items[type=Death certificate].d_dod) > 0 && count(fe.items[type=Bank account sheet].a_dob) > 0 && abs(floor(days(fe.items[type=Bank account sheet].a_dob, fe.items[type=Death certificate].d_dod) / 365.25) - fe.items[type=Death certificate].d_age) > 2, \"too far apart\", \"ok\")",
+          "key": "age_at_death",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "registration_date",
+          "label": "Death was registered after it happened",
+          "calc": "if(count(fe.items[type=Death certificate].d_registered) > 0 && count(fe.items[type=Death certificate].d_dod) > 0 && fe.items[type=Death certificate].d_registered < fe.items[type=Death certificate].d_dod, \"registered before the death\", \"ok\")",
+          "key": "registration_date",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "name_on_identity",
+          "label": "Identity document is the claimant's",
+          "calc": "if(count(fe.items[type=Identity document of the claimant].i_first) > 0 && count(fe.items[type=Identity document of the claimant].i_name) > 0 && count(fe.items[type=Deceased claim form].c_claimant) > 0 && not(has(fe.items[type=Deceased claim form].c_claimant, fe.items[type=Identity document of the claimant].i_first) && has(fe.items[type=Deceased claim form].c_claimant, lastword(fe.items[type=Identity document of the claimant].i_name))), \"another name\", \"ok\")",
+          "key": "name_on_identity",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "withdrawals_after_death",
+          "label": "Nobody took money out after the death (interest and bank charges are fine)",
+          "calc": "if(count(fe.items[type=Death certificate].d_dod) > 0 && howmany(e8.txns[*].date > fe.items[type=Death certificate].d_dod && e8.txns[*].withdrawal > 0 && not(has(e8.txns[*].particulars, \"charge\", \"chrg\", \"interest\", \"gst\", \"tds\"))) > 0, \"money was taken out\", \"ok\")",
+          "key": "withdrawals_after_death",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "sheet_adds_up",
+          "label": "Account sheet adds up",
+          "calc": "if(count(fe.items[type=Bank account sheet].a_balance) > 0 && count(e8.txns[*].balance) > 1 && abs(first(e8.txns[*].balance) + sum(e8.txns[*].deposit) - sum(e8.txns[*].withdrawal) - fe.items[type=Bank account sheet].a_balance) > 1, \"the figures do not add up\", \"ok\")",
+          "key": "sheet_adds_up",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "court_order_or_lien",
+          "label": "No court order or lien on the account",
+          "calc": "if(count(fe.items[type=Bank account sheet].a_lien) > 0 && not(has(fe.items[type=Bank account sheet].a_lien, \"none\", \"nil\", \"no \")), \"there is one\", \"ok\")",
+          "key": "court_order_or_lien",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "claimant_on_record",
+          "label": "Claimant is the nominee or survivor on record",
+          "calc": "if(c1.path == \"nominee or survivor\" && count(fe.items[type=Deceased claim form].c_claimant_first) > 0 && count(fe.items[type=Deceased claim form].c_claimant) > 0 && count(c1.entitled) > 0 && not(has(c1.entitled, fe.items[type=Deceased claim form].c_claimant_first) && has(c1.entitled, lastword(fe.items[type=Deceased claim form].c_claimant))), \"someone else is claiming\", \"ok\")",
+          "key": "claimant_on_record",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "claimant_date_of_birth",
+          "label": "Claimant's date of birth is the nominee's",
+          "calc": "if(c1.path == \"nominee or survivor\" && count(fe.items[type=Bank account sheet].a_nominee_dob) > 0 && count(fe.items[type=Identity document of the claimant].i_dob) > 0 && fe.items[type=Bank account sheet].a_nominee_dob != fe.items[type=Identity document of the claimant].i_dob, \"different\", \"ok\")",
+          "key": "claimant_date_of_birth",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "nominee_adult",
+          "label": "Nominee is an adult",
+          "calc": "if(c1.path == \"nominee or survivor\" && count(fe.items[type=Bank account sheet].a_nominee_dob) > 0 && count(fe.items[type=Deceased claim form].c_date) > 0 && days(fe.items[type=Bank account sheet].a_nominee_dob, fe.items[type=Deceased claim form].c_date) < 6574, \"a child, so the guardian must be checked\", \"ok\")",
+          "key": "nominee_adult",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "within_limit",
+          "label": "Amount is within RBI's limit (only without a nominee)",
+          "calc": "if(c1.path == \"no nominee\" && count(fe.items[type=Bank account sheet].a_balance) > 0 && fe.items[type=Bank account sheet].a_balance > c1.limit, \"over the limit\", \"ok\")",
+          "key": "within_limit",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        },
+        {
+          "id": "no_will",
+          "label": "No Will (only without a nominee)",
+          "calc": "if(c1.path == \"no nominee\" && howmany(fe.items[type=Deceased claim form].c_will) > 0, \"the family says there is one\", \"ok\")",
+          "key": "no_will",
+          "op": "equals",
+          "value": "ok",
+          "severity": "flag"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "check",
+      "title": "Decide",
+      "after": [
+        "c1"
+      ],
+      "rules": [
+        {
+          "id": "for_the_family",
+          "label": "Points for the family",
+          "calc": "howmany(c1.claim_form != \"ok\") + howmany(c1.signature != \"ok\") + howmany(c1.death_certificate != \"ok\") + howmany(c1.certificate_readable != \"ok\") + howmany(c1.certificate_issuer != \"ok\") + howmany(c1.identity_document != \"ok\") + howmany(c1.identity_on_rbi_list != \"ok\") + howmany(c1.identity_in_date != \"ok\") + howmany(c1.account_number != \"ok\") + howmany(c1.date_of_death != \"ok\") + howmany(c1.indemnity_bond != \"ok\") + howmany(c1.legal_heir_paper != \"ok\") + howmany(c1.all_heirs_signed != \"ok\")",
+          "key": "for_the_family",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "for_an_officer",
+          "label": "Points for an officer",
+          "calc": "howmany(c1.account_sheet != \"ok\") + howmany(c1.name_on_certificate != \"ok\") + howmany(c1.name_on_form != \"ok\") + howmany(c1.age_at_death != \"ok\") + howmany(c1.registration_date != \"ok\") + howmany(c1.name_on_identity != \"ok\") + howmany(c1.withdrawals_after_death != \"ok\") + howmany(c1.sheet_adds_up != \"ok\") + howmany(c1.court_order_or_lien != \"ok\") + howmany(c1.claimant_on_record != \"ok\") + howmany(c1.claimant_date_of_birth != \"ok\") + howmany(c1.nominee_adult != \"ok\") + howmany(c1.within_limit != \"ok\") + howmany(c1.no_will != \"ok\")",
+          "key": "for_an_officer",
+          "op": "present",
+          "severity": "flag"
+        },
+        {
+          "id": "decision",
+          "label": "Decision",
+          "calc": "if(c2.for_an_officer > 0 && c2.for_the_family > 0, \"OFFICER LOOKS, FAMILY SENDS\", if(c2.for_an_officer > 0, \"OFFICER LOOKS\", if(c2.for_the_family > 0, \"ASK THE FAMILY\", \"READY TO PAY\")))",
+          "key": "decision",
+          "op": "present",
+          "severity": "flag"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "type": "review",
+      "title": "Officer looks into it",
+      "after": [
+        "c2"
+      ],
+      "instruction": "Something in this file does not fit. Open the papers for every point marked for review and approve only if you can explain each one. Do not blame the family in writing.",
+      "editable": true,
+      "ports": true,
+      "when": {
+        "block": "c2",
+        "field": "for_an_officer",
+        "op": "at_least",
+        "value": "1"
+      }
+    },
+    {
+      "id": "v2",
+      "type": "review",
+      "title": "Write to the family once",
+      "after": [
+        "c2"
+      ],
+      "instruction": "Send one letter with every failed point in it: RBI asks the bank to list all missing and wrong papers. Never ask a nominee for a succession certificate, a bond or a surety.",
+      "editable": true,
+      "ports": true,
+      "when": {
+        "block": "c2",
+        "field": "for_the_family",
+        "op": "at_least",
+        "value": "1"
+      }
+    },
+    {
+      "id": "v3",
+      "type": "review",
+      "title": "Approve the payment",
+      "after": [
+        "c2"
+      ],
+      "instruction": "Every point is ok. Compare the signature and the amount, then approve. RBI gives the bank 15 calendar days from the day the last paper came in.",
+      "editable": true,
+      "ports": true,
+      "when": {
+        "block": "c2",
+        "field": "decision",
+        "op": "equals",
+        "value": "READY TO PAY"
+      }
+    }
+  ],
+  "real": [
+    "Pay into the claimant's own account",
+    "Mark the account as settled in core banking",
+    "Post or message the letter to the family",
+    "Start the 15-day clock on the day the last paper comes in"
+  ],
+  "savedAt": "2026-12-25T00:00:00.000Z"
+}

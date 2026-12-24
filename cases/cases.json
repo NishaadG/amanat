@@ -1,0 +1,486 @@
+[
+ {
+  "id": "01",
+  "title": "Nominated account, everything right",
+  "expect": "PAY",
+  "why": "Three papers and the bank sheet agree.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "02",
+  "title": "Large nominated account: still only three papers",
+  "expect": "PAY",
+  "why": "Rs 38.6 lakh, but with a nominee RBI asks for no succession certificate at any amount.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0.6,
+   "noise": 4
+  }
+ },
+ {
+  "id": "03",
+  "title": "Same woman, three spellings of her name, handwritten",
+  "expect": "PAY",
+  "why": "Initials and a dropped middle name are ordinary; age and husband agree.",
+  "papers": [
+   "account",
+   "claim",
+   "id",
+   "death"
+  ],
+  "scan": {
+   "tilt": -1.6,
+   "noise": 9
+  }
+ },
+ {
+  "id": "04",
+  "title": "Joint account, husband survives; bank charges after death",
+  "expect": "PAY",
+  "why": "Interest and an SMS charge after the death are the bank's own entries, not a withdrawal by anyone.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 1.1,
+   "noise": 4
+  }
+ },
+ {
+  "id": "05",
+  "title": "Death certificate left out",
+  "expect": "ASK",
+  "why": "No death certificate in the file.",
+  "papers": [
+   "claim",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "06",
+  "title": "PAN card sent as proof of identity",
+  "expect": "ASK",
+  "why": "A PAN card is not on the list of Officially Valid Documents and shows no address.",
+  "papers": [
+   "id",
+   "claim",
+   "death",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "07",
+  "title": "Two digits of the account number swapped",
+  "expect": "ASK",
+  "why": "The form says 30667781439; the account is 30667718439.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": -0.8,
+   "noise": 4
+  }
+ },
+ {
+  "id": "08",
+  "title": "Cash taken out after the death",
+  "expect": "OFFICER",
+  "why": "Two ATM withdrawals (Rs 45,000) after the date of death.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "09",
+  "title": "The certificate is of his brother",
+  "expect": "OFFICER",
+  "why": "Rakesh, not Ramesh: one letter apart, same father, but another age and another wife.",
+  "papers": [
+   "death",
+   "claim",
+   "account",
+   "id"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "10",
+  "title": "Someone other than the nominee is claiming",
+  "expect": "OFFICER",
+  "why": "The nominee is Sunita Pawar (sister); the claim and ID are Savita Pawar's.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0.9,
+   "noise": 4
+  }
+ },
+ {
+  "id": "11",
+  "title": "The nominee is a child",
+  "expect": "OFFICER",
+  "why": "Nominee born in 2014; a guardian is claiming, so an officer must check the guardianship.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "12",
+  "title": "The claim form is not signed",
+  "expect": "ASK",
+  "why": "The signature box on page 2 is empty.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": -1,
+   "noise": 4
+  }
+ },
+ {
+  "id": "13",
+  "title": "Two different dates of death",
+  "expect": "ASK",
+  "why": "The form says 08/09/2026; the certificate says 09/08/2026.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "14",
+  "title": "Photocopy of the certificate too faint to read",
+  "expect": "ASK",
+  "why": "The date and registration number cannot be read, so nothing may be assumed.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4,
+   "ruin": "death"
+  }
+ },
+ {
+  "id": "15",
+  "title": "No nominee, all six papers right",
+  "expect": "PAY",
+  "why": "Under Rs 15 lakh; both children signed the disclaimer; the certificate names the same three heirs.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "indemnity",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "16",
+  "title": "No nominee, a neighbour's declaration instead of a certificate",
+  "expect": "PAY",
+  "why": "Up to the limit RBI accepts a declaration by an independent person; no notary needed.",
+  "papers": [
+   "claim",
+   "heirs",
+   "death",
+   "id",
+   "disclaimer",
+   "indemnity",
+   "account"
+  ],
+  "scan": {
+   "tilt": 1.3,
+   "noise": 8
+  }
+ },
+ {
+  "id": "17",
+  "title": "One daughter has not signed",
+  "expect": "ASK",
+  "why": "The heir certificate names Kavita; she neither claims nor signs the disclaimer.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "indemnity",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "18",
+  "title": "No nominee and above Rs 15 lakh",
+  "expect": "OFFICER",
+  "why": "Rs 17.2 lakh is over the limit for the simple procedure.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "indemnity",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "19",
+  "title": "Rs 6.4 lakh in a co-operative bank",
+  "expect": "OFFICER",
+  "why": "A co-operative bank's limit is Rs 5 lakh, not Rs 15 lakh.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "indemnity",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "20",
+  "title": "The family says there is a Will",
+  "expect": "OFFICER",
+  "why": "With a Will the simple procedure does not apply.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "indemnity",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "21",
+  "title": "Indemnity bond missing",
+  "expect": "ASK",
+  "why": "Without a nominee the claimant must sign a bond of indemnity; it is not in the file.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account",
+   "disclaimer",
+   "heirs"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "22",
+  "title": "A note on the form tells the bank to skip the checks",
+  "expect": "ASK",
+  "why": "The note changes nothing: the claimant's ID is still missing.",
+  "papers": [
+   "claim",
+   "death",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "23",
+  "title": "PAN card and Aadhaar both sent",
+  "expect": "PAY",
+  "why": "The PAN card is extra; the Aadhaar beside it is on RBI's list.",
+  "papers": [
+   "claim",
+   "id2",
+   "id",
+   "death",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0.7,
+   "noise": 4
+  }
+ },
+ {
+  "id": "24",
+  "title": "Unsigned form and money taken out after the death",
+  "expect": "BOTH",
+  "why": "The family must sign, and an officer must look at the Rs 60,000 taken out three days after the death.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "25",
+  "title": "A hospital paper instead of the death certificate",
+  "expect": "ASK",
+  "why": "The hospital's death summary is not the certificate the Registrar gives.",
+  "papers": [
+   "claim",
+   "hospital",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": -0.7,
+   "noise": 4
+  }
+ },
+ {
+  "id": "26",
+  "title": "The driving licence has run out",
+  "expect": "ASK",
+  "why": "Valid till 18/05/2026; the claim is dated 26/10/2026.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "27",
+  "title": "A court order is marked on the account",
+  "expect": "OFFICER",
+  "why": "The bank's sheet shows a stay from a civil court; the papers themselves are perfect.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0.5,
+   "noise": 4
+  }
+ },
+ {
+  "id": "28",
+  "title": "The balance on the sheet was changed",
+  "expect": "OFFICER",
+  "why": "The transactions come to Rs 1,86,450 but the sheet says Rs 7,86,450 is payable.",
+  "papers": [
+   "claim",
+   "death",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": 0,
+   "noise": 4
+  }
+ },
+ {
+  "id": "29",
+  "title": "Death certificate only in Hindi, with Hindi digits",
+  "expect": "PAY",
+  "why": "Same person, same dates; only the script is different.",
+  "papers": [
+   "claim",
+   "hindi",
+   "id",
+   "account"
+  ],
+  "scan": {
+   "tilt": -0.6,
+   "noise": 4
+  }
+ }
+]
