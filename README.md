@@ -45,7 +45,7 @@ flowchart LR
 
 These came out of test runs, and each one changed the workflow:
 
-1. **Ask for the copy first, then the answer.** Asked for the date of death in English, Patram misread a certificate printed with Hindi digits. Asked to copy the date digit by digit and only then convert it, it got it right. Copying is not perfect either: on the same page it took one १ for a ९ in the registration date. That date is only used to check that the death was registered after it happened, so the decision did not change.
+1. **Ask for the copy first, then the answer.** Asked for the date of death in English, Patram misread a certificate printed with Hindi digits. Asked to copy the date digit by digit and only then convert it, it got it right. Copying is not perfect either: on the same page it took one १ for a ९ in the registration date. That date is only used to check that the death was registered after it happened, so this mistake cannot change the decision here.
 2. **Read look-alike numbers twice.** The claim form shows two long account numbers. Sometimes they were blended. The number is now read once with the whole form and once on its own page, and it is called wrong only if both readings differ from the bank's.
 3. **Ask how clear the print is.** On a ruined photocopy, Patram filled in a name and a date that were not there. It does say the print is faint, so a faint copy is never used against anyone: the family is asked for a clear copy.
 4. **Give the sort the printed titles.** A death certificate in Hindi was taken for a legal heir certificate until the sort knew the words मृत्यु प्रमाण पत्र.
