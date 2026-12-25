@@ -64,7 +64,7 @@ Every person, bank and number is invented, and every page says so. There is no r
 
 What did run live is 10 of the 29 files, on earlier versions of the workflow. The table shows the first live run of each file.
 
-* 7 of 10 decisions were as expected. One of the 7, file 19, was right for the wrong reason.
+* 7 of 10 decisions were as expected. In 5 of the 7 every point was right too. File 19 was right for the wrong reason, and the letter for file 21 would also have asked about an account number that was correct.
 * 1 of 4 clean files was held up.
 * 0 of 6 files with a problem were marked ready to pay.
 * 13 runs in all: files 18, 20 and 21 ran twice, and 18 and 20 missed both times. A run took about 16 seconds and cost 40 to 55 credits.
@@ -78,11 +78,16 @@ What did run live is 10 of the 29 files, on earlier versions of the workflow. Th
 | 18 | No nominee and above Rs 15 lakh | OFFICER LOOKS | OFFICER LOOKS, FAMILY SENDS | **no** | Patram read the claimant's own account number as the customer's, so a correct form was called different. The officer was still called in. |
 | 19 | Rs 6.4 lakh in a co-operative bank | OFFICER LOOKS | OFFICER LOOKS | yes | Right decision, wrong reason: the bank's account sheet was not recognised, so the officer was called for a missing sheet and not for the ₹5 lakh limit. |
 | 20 | The family says there is a Will | OFFICER LOOKS | OFFICER LOOKS, FAMILY SENDS | **no** | Patram mixed the two account numbers on the form (one digit), so a correct form was called different. The officer was still called in. |
-| 21 | Indemnity bond missing | ASK THE FAMILY | ASK THE FAMILY | yes |  |
+| 21 | Indemnity bond missing | ASK THE FAMILY | ASK THE FAMILY | yes | Right decision, one point too many: the account number was misread here as well, so the letter would also have asked about a number that was correct. |
 | 25 | A hospital paper instead of the death certificate | ASK THE FAMILY | ASK THE FAMILY | yes |  |
 | 29 | Death certificate only in Hindi, with Hindi digits | READY TO PAY | ASK THE FAMILY | **no** | The certificate in Hindi was taken for a legal heir certificate, so the family would have been asked for a paper they had sent. |
 
-Each miss led to a change listed above: the account number is now read twice, and the sort knows the Hindi titles. Whether these changes are enough is what the full test has to show. Every value Patram read and every check of these runs is in `results/dev/early-runs.json`, and `node results/early.mjs` prints the table from it.
+Each miss led to a change listed above: the account number is now read twice, and the sort knows the Hindi titles. After the changes we reran only the changed steps, on the pages that had gone wrong:
+
+* Account number read on its own: right on files 07, 18, 20, 21 and 22, wrong on file 12. On file 12 the reading of the whole form was right, and the rule needs both to differ, so it would not have complained.
+* Sort: every paper named correctly in files 19 and 29. The sort of file 29 was repeated on December 25 with the same result.
+
+These are single steps, not whole runs. Whether the finished version decides correctly from start to end is what the full test has to show. Every value Patram read and every check of these runs is in `results/dev/early-runs.json`, and `node results/early.mjs` prints the table from it.
 
 Run it yourself:
 

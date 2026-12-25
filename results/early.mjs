@@ -8,6 +8,7 @@ const NOTE = {
   18: 'Patram read the claimant\'s own account number as the customer\'s, so a correct form was called different. The officer was still called in.',
   19: 'Right decision, wrong reason: the bank\'s account sheet was not recognised, so the officer was called for a missing sheet and not for the ₹5 lakh limit.',
   20: 'Patram mixed the two account numbers on the form (one digit), so a correct form was called different. The officer was still called in.',
+  21: 'Right decision, one point too many: the account number was misread here as well, so the letter would also have asked about a number that was correct.',
   29: 'The certificate in Hindi was taken for a legal heir certificate, so the family would have been asked for a paper they had sent.',
 };
 const rows = cases.map((c) => ({ ...c, run: saved.amanat_runs_v1[c.id] ?? saved.amanat_runs[c.id] })).filter((c) => c.run).map((c) => ({ ...c, ok: c.run.decision === WORD[c.expect] }));
