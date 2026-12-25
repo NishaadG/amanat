@@ -1,3 +1,5 @@
+The full test of the finished version has not been run yet. For the live runs so far, see early-runs.md.
+
 | Case | What is in the file | Expected | Decision | Right | What it said |
 |---|---|---|---|---|---|
 | 01 | Nominated account, everything right | READY TO PAY | not run | - |  |

@@ -11,5 +11,5 @@ const ran = rows.filter((r) => r.ok !== '-'), clean = ran.filter((r) => r.expect
 const head = ['Case', 'What is in the file', 'Expected', 'Decision', 'Right', 'What it said'];
 const md = [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((r) => `| ${r.id} | ${r.title} | ${r.expected} | ${r.got} | ${r.ok} | ${r.points} |`)].join('\n');
 const sum = { cases: ran.length, right: ran.filter((r) => r.ok === 'yes').length, cleanFiles: clean.length, cleanWronglyHeld: clean.filter((r) => r.ok !== 'yes').length, problemFiles: bad.length, problemsPaid: bad.filter((r) => r.got === WORD.PAY).length, credits: ran.reduce((n, r) => n + (r.credits || 0), 0), medianSeconds: ran.map((r) => r.seconds || 0).sort((a, b) => a - b)[ran.length >> 1] ?? null };
-fs.writeFileSync(path.join(here, 'results.md'), `${md}\n`); fs.writeFileSync(path.join(here, 'summary.json'), JSON.stringify(sum, null, 2));
+fs.writeFileSync(path.join(here, 'results.md'), `${ran.length ? '' : 'The full test of the finished version has not been run yet. For the live runs so far, see early-runs.md.\n\n'}${md}\n`); fs.writeFileSync(path.join(here, 'summary.json'), JSON.stringify(sum, null, 2));
 console.log(md); console.log(sum);

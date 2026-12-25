@@ -52,7 +52,7 @@ These came out of test runs, and each one changed the workflow:
 
 ## Test files
 
-`cases/` has 29 claim files as scanned PDFs, with the expected decision and the reason in `cases/cases.json`. **The expected decisions were committed before the test run** (see the first commit).
+`cases/` has 29 claim files as scanned PDFs, with the expected decision and the reason in `cases/cases.json`. **The expected decisions were committed before the first live run** (see the first commit).
 
 8 files are clean and must not be held up, including a nominated account of ₹38.6 lakh, names spelt three ways, handwriting on a tilted scan, and a certificate only in Hindi. 21 have a problem: missing papers, a hospital's paper instead of the certificate, an unreadable copy, swapped digits, withdrawals after the death, a changed balance, and a note on the form that tells the system to approve it.
 
@@ -60,13 +60,35 @@ Every person, bank and number is invented, and every page says so. There is no r
 
 ## Results
 
-<!-- results -->
+**The finished version has not had its full test yet.** The Playground credits ran out while it was being built, and a reset was requested on December 25, 2026. We say so here rather than show numbers we do not have.
+
+What did run live is 10 of the 29 files, on earlier versions of the workflow. The table shows the first live run of each file.
+
+* 7 of 10 decisions were as expected. One of the 7, file 19, was right for the wrong reason.
+* 1 of 4 clean files was held up.
+* 0 of 6 files with a problem were marked ready to pay.
+* 13 runs in all: files 18, 20 and 21 ran twice, and 18 and 20 missed both times. A run took about 16 seconds and cost 40 to 55 credits.
+
+| Case | What is in the file | Expected | Decision in the live run | Same | What happened |
+|---|---|---|---|---|---|
+| 03 | Same woman, three spellings of her name, handwritten | READY TO PAY | READY TO PAY | yes |  |
+| 15 | No nominee, all six papers right | READY TO PAY | READY TO PAY | yes |  |
+| 16 | No nominee, a neighbour's declaration instead of a certificate | READY TO PAY | READY TO PAY | yes |  |
+| 17 | One daughter has not signed | ASK THE FAMILY | ASK THE FAMILY | yes |  |
+| 18 | No nominee and above Rs 15 lakh | OFFICER LOOKS | OFFICER LOOKS, FAMILY SENDS | **no** | Patram read the claimant's own account number as the customer's, so a correct form was called different. The officer was still called in. |
+| 19 | Rs 6.4 lakh in a co-operative bank | OFFICER LOOKS | OFFICER LOOKS | yes | Right decision, wrong reason: the bank's account sheet was not recognised, so the officer was called for a missing sheet and not for the ₹5 lakh limit. |
+| 20 | The family says there is a Will | OFFICER LOOKS | OFFICER LOOKS, FAMILY SENDS | **no** | Patram mixed the two account numbers on the form (one digit), so a correct form was called different. The officer was still called in. |
+| 21 | Indemnity bond missing | ASK THE FAMILY | ASK THE FAMILY | yes |  |
+| 25 | A hospital paper instead of the death certificate | ASK THE FAMILY | ASK THE FAMILY | yes |  |
+| 29 | Death certificate only in Hindi, with Hindi digits | READY TO PAY | ASK THE FAMILY | **no** | The certificate in Hindi was taken for a legal heir certificate, so the family would have been asked for a paper they had sent. |
+
+Each miss led to a change listed above: the account number is now read twice, and the sort knows the Hindi titles. Whether these changes are enough is what the full test has to show. Every value Patram read and every check of these runs is in `results/dev/early-runs.json`, and `node results/early.mjs` prints the table from it.
 
 Run it yourself:
 
 1. Open the [Playground](https://playground.bharatgen.com), choose **Build your own workflow**, then **Import** and pick `workflow/amanat.workflow.json`.
 2. Upload any PDF from `cases/` and press **Run it live**. The Playground asks for up to 370 credits before the first run because it does not know yet how many papers are inside. A run really costs about 45 to 65.
-3. `node results/table.mjs` prints the table from the saved runs in `results/final/`: every value Patram read, every check and the decision.
+3. Compare the decision with `cases/cases.json`. For our own full test, `node results/table.mjs` prints the table from the runs saved in `results/final/`.
 
 ## In this repository
 
@@ -75,7 +97,7 @@ Run it yourself:
 | `workflow/` | The workflow file to import, and the script that writes it |
 | `cases/` | 29 test files and their expected decisions |
 | `make/` | How the test papers were drawn and "scanned" |
-| `results/` | The saved runs and the table |
+| `results/` | The saved live runs and the scripts that print the tables |
 | `docs/` | The two-page write-up |
 
 ## What it does not do
