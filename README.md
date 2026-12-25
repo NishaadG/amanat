@@ -87,7 +87,7 @@ Each miss led to a change listed above: the account number is now read twice, an
 Run it yourself:
 
 1. Open the [Playground](https://playground.bharatgen.com), choose **Build your own workflow**, then **Import** and pick `workflow/amanat.workflow.json`.
-2. Upload any PDF from `cases/` and press **Run it live**. The Playground asks for up to 370 credits before the first run because it does not know yet how many papers are inside. A run really costs about 45 to 65.
+2. Upload any PDF from `cases/` and press **Run it live**. The Playground asks for up to 370 credits before the first run because it does not know yet how many papers are inside. The live runs so far cost 40 to 55. The finished version reads a little more, so expect up to about 65.
 3. Compare the decision with `cases/cases.json`. For our own full test, `node results/table.mjs` prints the table from the runs saved in `results/final/`.
 
 ## In this repository
